@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#39271D"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>Springboard Marketing Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -29,13 +30,22 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;border-bottom:1
 .logo{display:flex;width:44px;height:44px;border-radius:11px;background:var(--m);color:var(--b);font-weight:800;align-items:center;justify-content:center;font-size:14px}
 .lg-c{max-width:420px;margin:-56px auto 0;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(57,39,29,.15)}
 /* shell */
-.top{display:none}.shell{display:flex;min-height:100vh}
-.side{width:232px;flex:none;background:var(--b);color:#fff;padding:28px 16px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:32px}
-.nv{display:flex;align-items:center;min-height:44px;padding:0 14px;margin-bottom:4px;border:0;border-radius:10px;background:none;color:#EADFD2;font-weight:600;text-align:left}
+.shell{min-height:100vh}
+.side{position:fixed;top:0;left:0;bottom:0;width:240px;z-index:30;background:var(--b);color:#fff;padding:20px 12px;display:flex;flex-direction:column;overflow-y:auto;box-shadow:4px 0 24px #0003;transition:transform .3s ease,visibility .3s}
+.brand{display:flex;align-items:center;gap:10px;margin:0 4px 24px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;margin-bottom:4px;border:0;border-radius:10px;background:none;color:#EADFD2;font-weight:600;text-align:left;transition:background .2s}
+.nv svg{flex:none}.nv:hover{background:#ffffff14}
 .nv.on{background:var(--m);color:var(--b)}
-.who{margin-top:auto;font-size:13px;color:#EADFD2}.lo{border:0;background:none;color:#E9D9AE;padding:6px 0;text-decoration:underline}
-.pane{flex:1;min-width:0;padding:32px}.mem{max-width:520px;margin:0 auto}
+.who{margin-top:auto;padding:0 4px;font-size:13px;color:#EADFD2}.lo{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#E9D9AE;padding:8px 0;font-weight:600}.lo:hover{text-decoration:underline}
+.main{margin-left:240px;min-width:0;transition:margin-left .3s ease}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #E3DCD2;padding:8px 16px}
+.burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--b)}.burger:hover{background:#F5F1EA}
+.scrim{position:fixed;inset:0;background:#39271D99;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:20}
+.shell.collapsed .side{transform:translateX(-100%);visibility:hidden;box-shadow:none}
+.shell.collapsed .main{margin-left:0}
+.top.sc{box-shadow:0 2px 12px #39271D22}
+@media(prefers-reduced-motion:reduce){.side,.main,.scrim,.nv{transition:none}}
+.pane{padding:32px}.mem{max-width:520px;margin:0 auto}
 .hero{background:var(--b);color:#fff;border-radius:16px;padding:20px;margin-bottom:12px}.hero h1{margin:4px 0 16px;font-size:22px}
 .wal{background:var(--m);color:var(--b);border-radius:16px;padding:20px}.wal b{display:block;font-size:36px;font-weight:800}
 .note{background:#FBD9C0;color:#6B2E00;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:8px}
@@ -48,16 +58,32 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;border-bottom:1
 .seg{display:flex;gap:10px}.seg button{flex:1;min-height:48px;border:2px solid #CFC6BB;border-radius:10px;background:#fff;color:var(--b);font-weight:700}.seg button.sel{background:var(--b);border-color:var(--b);color:#fff}
 .two{display:flex;gap:16px;align-items:flex-start}.two>.card:first-child{flex:1;min-width:0}.two>.card:last-child{width:320px}
 @media(max-width:799px){
- .top{display:flex;justify-content:space-between;align-items:center;background:var(--b);color:#fff;padding:12px 16px}.top b{color:var(--m)}.top .btn{min-height:40px}
- .shell{display:block}.pane{padding:16px 16px 96px}
- .side{position:fixed;left:0;right:0;bottom:0;width:auto;height:72px;flex-direction:row;padding:0;background:#fff;border-top:1px solid #E3DCD2;z-index:5}
- .brand,.who{display:none}
- .nv{flex:1;flex-direction:column;justify-content:center;margin:0;border-radius:0;color:var(--b);font-size:12px;padding:0 2px;position:relative}
- .nv.on{background:none;font-weight:800}.nv.on::before{content:"";position:absolute;top:8px;width:28px;height:4px;border-radius:2px;background:var(--m)}
+ .main{margin-left:0}
+ .side{transform:translateX(-100%);visibility:hidden;width:min(280px,85vw)}
+ .shell.open .side{transform:none;visibility:visible}
+ .shell.open .scrim{opacity:1;visibility:visible}
+ .pane{padding:16px}
  .two{flex-direction:column}.two>.card:last-child{width:100%}.two>.card:first-child{width:100%}
 }
+dialog{position:fixed;border:0;border-radius:20px;padding:24px;width:min(460px,92vw);max-height:92vh;color:var(--b);box-shadow:0 20px 60px #0004}dialog::backdrop{background:#39271D99}
+dialog[open]{animation:pop .22s ease}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+dialog h2{margin:0 0 4px;padding-right:36px}dialog .card{background:var(--g)}
+.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:28px;line-height:1;color:var(--mu)}.x:hover{background:#F5F1EA}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.stp{display:flex;margin:14px 0 6px}.stp div{flex:1;text-align:center;position:relative;font-size:11px;font-weight:600;color:var(--mu)}
+.stp div::before{content:"";display:block;width:22px;height:22px;margin:0 auto 6px;border-radius:50%;background:#E8E2DA;position:relative;z-index:1;font-size:13px;line-height:22px;color:#fff}
+.stp div::after{content:"";position:absolute;top:10px;left:-50%;width:100%;height:3px;background:#E8E2DA}.stp div:first-child::after{display:none}
+.stp .d{color:var(--b)}.stp .d::before{content:"\2713";background:var(--b)}.stp .d::after,.stp .c::after{background:var(--b)}
+.stp .c{color:var(--b);font-weight:800}.stp .c::before{background:var(--m);box-shadow:0 0 0 4px #B58B2433}
+#toast{position:fixed;inset:auto auto 24px 50%;margin:0;border:0;width:max-content;max-width:90vw;height:auto;overflow:visible;text-align:center;transform:translateX(-50%);background:var(--b);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;z-index:99}#toast.bad{background:#9B1C1C}
+.bell{position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--b)}.bell:hover{background:#F5F1EA}
+.cnt{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#9B1C1C;color:#fff;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.nt{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #EFE9E0;background:none;padding:12px 6px;color:var(--b)}
+.nt.un{background:#FBF5E4}.nt b{display:flex;align-items:center;gap:8px;font-size:15px}.nt p{margin:4px 0 0;font-size:14px;white-space:pre-wrap}.nt small{display:block;color:var(--mu);font-size:12px;margin-top:4px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--m);flex:none}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#EEE7DC;color:var(--mu)}
 </style></head>
-<body><div id="app"></div>
+<body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" popover="manual"></div>
 <script>
 // Project values (Supabase > Project Settings > API). The anon/publishable key is safe in the browser; RLS protects the data.
 const SUPABASE_URL="https://vauidagbvwlyvipgcexe.supabase.co",SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhdWlkYWdidndseXZpcGdjZXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNjM3NDYsImV4cCI6MjExMTkzOTc0Nn0.97-2SeRjABtv_2t-zQ9km8O6pduHKiaXxoRooZ_lErs";
@@ -83,7 +109,9 @@ const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="c
 const EYE_OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 const pw=(id,ac="new-password")=>`<div class="pw"><input class="in" id="${id}" type="password" autocomplete="${ac}"><button type="button" class="eye" aria-label="Show password" aria-pressed="false" onclick="togglePw('${id}',this)">${EYE}</button></div>`;
 function togglePw(id,b){const i=$("#"+id),show=i.type=="password";i.type=show?"text":"password";b.innerHTML=show?EYE_OFF:EYE;b.setAttribute("aria-pressed",show);b.setAttribute("aria-label",show?"Hide password":"Show password")}
-const logout=()=>sb.auth.signOut().then(loginView);
+const logout=async()=>{if(!confirm("Are you sure you want to Logout?"))return;
+ try{const r=await navigator.serviceWorker?.getRegistration();const sub=await r?.pushManager.getSubscription();if(sub)await sb.rpc("drop_push_subscription",{_endpoint:sub.endpoint})}catch{}
+ await sb.auth.signOut();me=null;NOTES=[];sig="";loginView()};
 
 sb.auth.getSession().then(({data:{session}})=>session?boot():loginView());
 
@@ -101,19 +129,63 @@ function loginView(){
   error?$("#err").textContent="Invalid login details":boot();};
  $("#go").onclick=go;$("#p").onkeydown=e=>{if(e.key=="Enter")go()};
 }
+function pwView(){
+ app.innerHTML=`<div class="lg-h"><div class="logo">SMH</div><h1>Set your password</h1><p>Choose a password only you know.</p></div>
+ <div class="lg-c"><h2 style="margin:0;font-size:20px">New password</h2>
+ <p class="mu" style="margin:8px 0 0;font-size:13px">Your administrator gave you a temporary password. Set your own to continue. You only do this once.</p>
+ <label class="lb" for="np">New password (8+ characters)</label>${pw("np","new-password")}
+ <label class="lb" for="cp">Confirm new password</label>${pw("cp","new-password")}
+ <p id="err" role="alert" style="color:#9B1C1C;font-size:14px;min-height:20px;margin:12px 0 0"></p>
+ <button class="btn" id="go">Save and continue</button>
+ <p style="text-align:center;margin:16px 0 0;font-size:13px"><a href="#" onclick="logout();return false">Sign out</a></p></div>`;
+ const go=async()=>{const a=$("#np").value,b=$("#cp").value,e=$("#err");
+  if(a.length<8)return e.textContent="Use at least 8 characters.";
+  if(a!==b)return e.textContent="The two passwords do not match.";
+  const{error}=await sb.auth.updateUser({password:a,data:{must_change_password:false}});
+  error?e.textContent=error.message:boot();};
+ $("#go").onclick=go;$("#cp").onkeydown=ev=>{if(ev.key=="Enter")go()};
+}
 async function boot(){
  const{data:{user}}=await sb.auth.getUser();
  const{data}=await sb.from("profiles").select("*").eq("id",user.id).single();
  if(!data||!data.active){await sb.auth.signOut();loginView();$("#err").textContent=data?"This account is deactivated.":"Login worked but no profile exists for this user. Run the admin insert from schema.sql.";return;}
  me=data;
  if(me.role!="member"){location.replace("admin.html");return;}
- memberView();
+ if(user.user_metadata?.must_change_password)return pwView();
+ Promise.resolve(memberView(location.hash=="#content"?"content":"wallet")).then(()=>{if(location.hash=="#notifications")openNotes()});
 }
+const IC={
+dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+finance:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+content:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+wallets:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+members:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+users:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+logs:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+profile:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
+IC.wallet=IC.wallets;
+IC.messages='<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>';
+IC.bell='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
+const ic=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||""}</svg>`;
+let navCollapsed=false;
+addEventListener("scroll",()=>{const t=$(".top");t&&t.classList.toggle("sc",scrollY>4)},{passive:true});
+const isMob=()=>matchMedia("(max-width:799px)").matches;
+function toggleNav(){const s=$("#shell"),b=$("#burger");if(!s)return;
+ if(isMob())s.classList.toggle("open");else{navCollapsed=!navCollapsed;s.classList.toggle("collapsed",navCollapsed)}
+ b&&b.setAttribute("aria-expanded",isMob()?s.classList.contains("open"):!navCollapsed)}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&isMob()){const s=$("#shell");if(s){s.classList.remove("open");$("#burger")?.setAttribute("aria-expanded","false")}}});
+function popup(h){const d=$("#dlg");d.innerHTML=`<button type="button" class="x" aria-label="Close" onclick="$('#dlg').close()">&times;</button>`+h;if(!d.open)d.showModal()}
+$("#dlg").addEventListener("pointerdown",e=>{const d=e.currentTarget,r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});
 function shell(items,key,fn){
- app.innerHTML=`<div class="top"><span><b>SMH</b> · ${esc(me.full_name)}</span><button class="btn s" onclick="logout()">Logout</button></div>
- <div class="shell"><nav class="side" aria-label="Main"><div class="brand"><span class="logo">SMH</span><b>Marketing Hub</b></div>
- ${items.map(([k,v])=>`<button class="nv ${k==key?"on":""}" onclick="${fn}('${k}')">${v}</button>`).join("")}
- <div class="who">${esc(me.full_name)}<br><button class="lo" onclick="logout()">Logout</button></div></nav><section class="pane" id="v">Loading…</section></div>`;
+ app.innerHTML=`<div class="shell${navCollapsed&&!isMob()?" collapsed":""}" id="shell">
+ <nav class="side" id="side" aria-label="Main"><div class="brand"><span class="logo">SMH</span><b>Marketing Hub</b></div>
+ ${items.map(([k,v])=>`<button class="nv ${k==key?"on":""}" ${k==key?'aria-current="page" ':""}onclick="${fn}('${k}')">${ic(k)}<span>${v}</span></button>`).join("")}
+ <div class="who">${esc(me.full_name)}<br><button class="lo" onclick="logout()">${ic("out",18)}Logout</button></div></nav>
+ <div class="scrim" onclick="toggleNav()"></div>
+ <div class="main"><header class="top"><button class="burger" id="burger" aria-label="Toggle navigation menu" aria-controls="side" aria-expanded="${!isMob()&&!navCollapsed}" onclick="toggleNav()">${ic("menu",24)}</button><b>Springboard Marketing Hub</b><span class="mu" style="margin-left:auto;font-size:13px">${esc(me.full_name)}</span>${me.role=="member"?bell():""}</header>
+ <section class="pane" id="v">Loading…</section></div></div>`;
 }
 
 /* ---------- Staff ---------- */
@@ -187,37 +259,102 @@ async function mk(){
 }
 async function tg(id,a){await sb.from("profiles").update({active:a}).eq("id",id);vMembers();}
 
+/* ---------- Notifications ---------- */
+const VAPID_PUBLIC_KEY="YOUR_VAPID_PUBLIC_KEY"; // generate with: npx web-push generate-vapid-keys
+let NOTES=[],PS="off";
+const unread=()=>NOTES.filter(n=>!n.read_at).length;
+const bell=()=>`<button class="bell" aria-label="Notifications" onclick="openNotes()">${ic("bell",24)}<span class="cnt" id="bc"${unread()?"":" hidden"}>${unread()>9?"9+":unread()}</span></button>`;
+function paintBell(){const b=$("#bc");if(!b)return;const n=unread();b.hidden=!n;b.textContent=n>9?"9+":n}
+async function loadNotes(){const{data}=await sb.from("notifications").select("*").eq("member_id",me.id).order("created_at",{ascending:false}).limit(60);NOTES=data||[];paintBell()}
+const b64u=s=>{const r=atob((s+"=".repeat((4-s.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushState(){
+ if(!("serviceWorker" in navigator))return"off";
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(!("PushManager" in window)||!("Notification" in window))return ios?"ios":"off";
+ if(VAPID_PUBLIC_KEY.startsWith("YOUR_"))return"off";
+ if(Notification.permission=="denied")return"denied";
+ try{const r=await navigator.serviceWorker.getRegistration();const s=await r?.pushManager.getSubscription();return s&&Notification.permission=="granted"?"on":"ask"}catch{return"ask"}
+}
+async function savePush(sub){const j=sub.toJSON(),{error}=await sb.rpc("save_push_subscription",{_endpoint:j.endpoint,_p256dh:j.keys.p256dh,_auth:j.keys.auth});if(error)throw error}
+async function syncPush(){try{if(await pushState()!="on")return;const r=await navigator.serviceWorker.register("sw.js"),s=await r.pushManager.getSubscription();if(s)await savePush(s)}catch{}}
+async function enablePush(){
+ try{
+  if(await Notification.requestPermission()!="granted")return toast("Notifications are blocked. Allow them in your phone or browser settings.",1);
+  const reg=await navigator.serviceWorker.register("sw.js");await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUBLIC_KEY)});
+  await savePush(sub);toast("Phone notifications are on.");openNotes();
+ }catch(e){toast("Could not turn on notifications: "+(e.message||e),1)}
+}
+const pushRow=s=>({
+ ask:'<div class="note" style="background:#F6E7B8;color:#5A4300;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0 0">Get alerts on this phone<button class="btn s" style="min-height:40px" onclick="enablePush()">Turn on</button></div>',
+ on:'<p class="mu" style="margin:6px 0 0;font-size:13px">&#10003; Phone notifications are on for this device.</p>',
+ denied:'<p class="mu" style="margin:6px 0 0;font-size:13px">Notifications are blocked for this site. Allow them in your phone or browser settings to get alerts.</p>',
+ ios:'<p class="mu" style="margin:6px 0 0;font-size:13px">On iPhone: tap Share, choose Add to Home Screen, open the app from your home screen, then turn on notifications here.</p>'
+}[s]||"");
+function renderNotes(){
+ popup(`<h2>Notifications</h2>${pushRow(PS)}
+ ${unread()?'<div style="text-align:right"><button class="lo" onclick="readAll()">Mark all as read</button></div>':""}
+ <div style="margin-top:8px">${NOTES.map(n=>`<button class="nt${n.read_at?"":" un"}" onclick="readOne('${n.id}')"><b>${n.read_at?"":'<span class="dot"></span>'}${esc(n.title)}<span class="tag">${n.kind=="content"?"New content":"Message"}</span></b>${n.body?`<p>${esc(n.body)}</p>`:""}<small>${n.kind=="message"&&n.sender_name?esc(n.sender_name)+" &middot; ":""}${new Date(n.created_at).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short"})}</small></button>`).join("")||'<p class="mu">No notifications yet.</p>'}</div>`);
+}
+async function openNotes(){await loadNotes();PS=await pushState();renderNotes()}
+async function readOne(id){const n=NOTES.find(x=>x.id==id);if(!n||n.read_at)return;n.read_at=new Date().toISOString();paintBell();renderNotes();await sb.from("notifications").update({read_at:n.read_at}).eq("id",id)}
+async function readAll(){const t=new Date().toISOString();NOTES.forEach(n=>n.read_at=n.read_at||t);paintBell();renderNotes();await sb.from("notifications").update({read_at:t}).eq("member_id",me.id).is("read_at",null)}
+addEventListener("hashchange",()=>{if(!me||me.role!="member")return;const h=location.hash;if(h=="#notifications")openNotes();else if(h=="#content")memberView("content");else if(h=="#wallet")memberView("wallet")});
 /* ---------- Member portal ---------- */
+async function verifyPw(p){
+ if(!p)return"Enter your account password.";
+ const{data:{user}}=await sb.auth.getUser();
+ const{error}=await sb.auth.signInWithPassword({email:user.email,password:p});
+ return error?"Incorrect password. Please try again.":"";
+}
+function toast(m,bad){const t=$("#toast");t.textContent=m;t.className=bad?"bad":"";try{t.hidePopover()}catch{}try{t.showPopover()}catch{}clearTimeout(toast.t);toast.t=setTimeout(()=>{try{t.hidePopover()}catch{}},5000)}
+const LV={pending_submission:1,pending_finance:2,awaiting_confirmation:3,partially_paid:3,paid:4},STEPS=["Recorded","With Finance","Disbursed","Confirmed"];
+const MSG={pending_submission:()=>"Your content is recorded. Marketing will submit it to Finance.",pending_finance:()=>"With Finance. Marketing will disburse your payment once it is processed.",
+ awaiting_confirmation:o=>`${kes(o)} has been disbursed. Please confirm that you received it.`,partially_paid:o=>`Part payment confirmed. ${kes(o)} is still outstanding.`,paid:()=>"Paid and confirmed. Thank you."};
+const prog=x=>{const l=LV[x.status]||1,o=x.amount-x.paid;
+ return `<div class="stp" role="img" aria-label="Progress: ${STEPS[l-1]}">${STEPS.map((t,i)=>`<div class="${l==4||i+1<l?"d":i+1==l?"c":""}">${t}</div>`).join("")}</div><p class="mu" style="margin:6px 0 0;font-size:13px">${MSG[x.status]?MSG[x.status](o):""}</p>`};
+let mtab="wallet",sig="",polling=false;
+const sigOf=e=>e.map(x=>x.id+":"+x.status+":"+x.paid).join("|");
+async function chkUpdates(){
+ if(!me||me.role!="member"||document.hidden||$("#dlg")?.open)return;
+ const old=new Set(NOTES.map(n=>n.id)),[e]=await Promise.all([E(),loadNotes()]);
+ const fresh=NOTES.filter(n=>!old.has(n.id)&&!n.read_at),s=sigOf(e);
+ if(fresh.length)toast(fresh[0].title+(fresh[0].body?": "+fresh[0].body.slice(0,80):""));
+ if(s!==sig){sig=s;if(!fresh.length)toast("Your payment progress was updated");memberView(mtab)}
+}
 async function memberView(t="wallet"){
  shell([["wallet","Wallet"],["content","My content"],["profile","Profile"]],t,"memberView");
- const e=await E(),V=$("#v");
+ const e=await E(),V=$("#v");mtab=t;sig=sigOf(e);await loadNotes();
+ if(!polling){polling=true;setInterval(chkUpdates,20000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)chkUpdates()});syncPush();try{sb.channel("live").on("postgres_changes",{event:"*",schema:"public",table:"earnings"},chkUpdates).on("postgres_changes",{event:"INSERT",schema:"public",table:"notifications"},chkUpdates).subscribe()}catch{}}
  if(t=="profile")return V.innerHTML=`<div class="mem"><div class="card"><h2>${esc(me.full_name)}</h2><p class="mu">Phone: ${esc(me.phone)}<br>Branch: ${esc(me.branch||"-")}<br>Department: ${esc(me.department||"-")}</p><button class="btn d" onclick="logout()">Logout</button></div></div>`;
- if(t=="content")return V.innerHTML=`<div class="mem"><div class="card wrap"><h2>My content</h2><table>${e.map(x=>`<tr><td>${esc(x.content.title)}<br><small class="mu">${x.content.produced_on}</small><td>${kes(x.amount)}<td>${badge(x.status)}<td>${x.status=="awaiting_confirmation"?`<button class="btn s" style="min-height:44px" onclick="conf('${x.id}')">Confirm</button>`:""}</tr>`).join("")}</table></div></div>`;
+ if(t=="content")return V.innerHTML=`<div class="mem"><h1 style="margin:0 0 12px;font-size:22px">My content</h1>${e.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b>${esc(x.content.title)}</b><br><small class="mu">${x.content.produced_on}</small></div><div style="text-align:right"><b>${kes(x.amount)}</b><br>${badge(x.status)}</div></div>${prog(x)}${x.status=="awaiting_confirmation"?`<button class="btn" style="margin-top:12px" onclick="conf('${x.id}')">Confirm payment received</button>`:""}</div>`).join("")||'<div class="card"><p class="mu">No content recorded for you yet.</p></div>'}</div>`;
  const{data:w}=await sb.from("wallets").select("*").eq("member_id",me.id).single();
  const{data:c}=await sb.from("confirmations").select("*,earnings(content(title))");
  let bal=0;
  const led=[...e.map(x=>({d:x.created_at,t:"Earned: "+x.content.title,cr:+x.amount,dr:0})),
   ...(c||[]).map(x=>({d:x.created_at,t:`Received via ${x.method}`+(x.reference?` (${x.reference})`:""),cr:0,dr:+x.amount}))]
   .sort((a,b)=>a.d<b.d?-1:1).map(x=>({...x,bal:bal+=x.cr-x.dr})).reverse();
- const aw=e.filter(x=>x.status=="awaiting_confirmation");
+ const aw=e.filter(x=>x.status=="awaiting_confirmation"),pg=e.filter(x=>x.status!="paid");
  V.innerHTML=`<div class="mem"><div class="hero"><div style="font-size:14px;color:#E9D9AE">Content Creation Portal</div><h1>Welcome, ${esc(me.full_name.split(" ")[0])}</h1>
  <div class="wal"><small style="font-weight:600">Wallet balance (unpaid)</small><b>${kes(w.balance)}</b><small>${e.filter(x=>x.status!="paid").length} videos not yet paid</small></div></div>
  ${cards([["Total paid",kes(w.paid)],["Total earned",kes(w.earned)]])}
  ${w.awaiting>0?`<div class="ban"><span>${kes(w.awaiting)} awaiting your confirmation</span><button class="btn d s" style="min-height:44px" onclick="${aw.length==1?`conf('${aw[0].id}')`:`memberView('content')`}">Confirm</button></div>`:""}
- <div class="card"><h2>Wallet statement</h2>${led.map(x=>`<div class="led"><div>${esc(x.t)}<small>${x.d.slice(0,10)}</small></div><div style="text-align:right"><b>${x.cr?"+"+x.cr:"&minus;"+x.dr}</b><small>Bal. ${x.bal.toLocaleString()}</small></div></div>`).join("")||'<p class="mu">No activity yet.</p>'}</div></div>`;
+ ${pg.length?`<div class="card"><h2>Payment progress</h2>${pg.map(x=>`<div style="padding:10px 0;border-bottom:1px solid #EFE9E0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><b>${esc(x.content.title)}</b><span>${kes(x.amount-x.paid)}</span></div>${prog(x)}</div>`).join("")}</div>`:""}<div class="card"><h2>Wallet statement</h2>${led.map(x=>`<div class="led"><div>${esc(x.t)}<small>${x.d.slice(0,10)}</small></div><div style="text-align:right"><b>${x.cr?"+"+x.cr:"&minus;"+x.dr}</b><small>Bal. ${x.bal.toLocaleString()}</small></div></div>`).join("")||'<p class="mu">No activity yet.</p>'}</div></div>`;
 }
 async function conf(id){
  const{data:x}=await sb.from("earnings").select("*,content(title)").eq("id",id).single();
  const{data:from}=await sb.rpc("disburser_name",{_id:id});const out=x.amount-x.paid;mth="M-Pesa";
- $("#v").innerHTML=`<div class="mem"><button class="lo" onclick="memberView()">&larr; Back to wallet</button><h1 style="margin:8px 0 12px;font-size:22px">Confirm payment received</h1>
+ popup(`<h2 style="margin:0 0 12px">Confirm payment received</h2>
  <div class="card"><small class="mu">Expected payment</small><div style="font-size:28px;font-weight:800">${kes(out)}</div><small class="mu">${esc(x.content.title)}</small></div>
  <label class="lb" for="a">Actual amount received (KES)</label><input class="in" id="a" type="number" value="${out}" oninput="chk(${out})">
  <div class="note" id="note" hidden></div>
  <span class="lb">Received funds from</span><div class="in" style="display:flex;align-items:center;background:#F5F5F5">${esc(from||"Marketing staff")}</div>
- <span class="lb">Payment method</span><div class="seg"><button class="sel" onclick="pick('M-Pesa')">M-Pesa</button><button onclick="pick('Bank')">Bank</button></div>
+ <span class="lb">Payment method</span><div class="seg"><button class="sel" onclick="pick('M-Pesa')">M-Pesa</button><button onclick="pick('Bank')">Bank</button><button onclick="pick('Cash')">Cash</button></div>
  <label class="lb" for="r">Transaction reference (optional)</label><input class="in" id="r" placeholder="e.g. SLK2X9ABCD">
  <label style="display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:14px"><input type="checkbox" id="ok" style="width:22px;height:22px;margin:0">I confirm that I have received the amount indicated above.</label>
- <button class="btn" onclick="send('${id}',${out})">Confirm payment</button></div>`;
+ <label class="lb" for="cpw">Enter your account password to confirm</label>${pw("cpw","current-password")}
+ <p id="cerr" role="alert" style="color:#9B1C1C;font-size:14px;min-height:20px;margin:8px 0 0"></p>
+ <button class="btn" id="cgo" onclick="send('${id}',${out})">Confirm payment</button>`);$("#cpw").onkeydown=ev=>{if(ev.key=="Enter")send(id,out)};
 }
 function pick(m){mth=m;document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("sel",b.textContent==m))}
 function chk(out){const a=+$("#a").value,n=$("#note");n.hidden=!(a>0&&a<out);n.textContent=`${kes(out-a)} will stay in your wallet as outstanding. Status: Partially Paid.`}
@@ -225,7 +362,9 @@ async function send(id,out){
  const a=+$("#a").value;
  if(!(a>0&&a<=out))return alert("Enter an amount between 1 and "+out);
  if(!$("#ok").checked)return alert("Please tick the confirmation box");
+ const pe=$("#cerr"),bt=$("#cgo");pe.textContent="";bt.disabled=true;
+ const pm=await verifyPw($("#cpw").value);if(pm){pe.textContent=pm;bt.disabled=false;return}
  const{error}=await sb.rpc("confirm_payment",{_id:id,_amt:a,_method:mth,_ref:$("#r").value,_rem:""});
- if(error)return alert(error.message);memberView();
+ if(error){bt.disabled=false;return alert(error.message)}$("#dlg").close();memberView();
 }
 </script></body></html>
