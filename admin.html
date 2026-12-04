@@ -8,7 +8,7 @@
 :root{--m:#B58B24;--b:#39271D;--g:#F5F5F5;--mu:#6B5A4E}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--b);background:var(--g)}
-button,input,select{font:inherit}button{cursor:pointer}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--m);outline-offset:2px}
 .mu{color:var(--mu)}
 .bd{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
@@ -29,13 +29,22 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;border-bottom:1
 .logo{display:flex;width:44px;height:44px;border-radius:11px;background:var(--m);color:var(--b);font-weight:800;align-items:center;justify-content:center;font-size:14px}
 .lg-c{max-width:420px;margin:-56px auto 0;background:#fff;border-radius:16px;padding:24px;box-shadow:0 8px 24px rgba(57,39,29,.15)}
 /* shell */
-.top{display:none}.shell{display:flex;min-height:100vh}
-.side{width:232px;flex:none;background:var(--b);color:#fff;padding:28px 16px;display:flex;flex-direction:column}
-.brand{display:flex;align-items:center;gap:10px;margin-bottom:32px}
-.nv{display:flex;align-items:center;min-height:44px;padding:0 14px;margin-bottom:4px;border:0;border-radius:10px;background:none;color:#EADFD2;font-weight:600;text-align:left}
+.shell{min-height:100vh}
+.side{position:fixed;top:0;left:0;bottom:0;width:240px;z-index:30;background:var(--b);color:#fff;padding:20px 12px;display:flex;flex-direction:column;overflow-y:auto;box-shadow:4px 0 24px #0003;transition:transform .3s ease,visibility .3s}
+.brand{display:flex;align-items:center;gap:10px;margin:0 4px 24px}
+.nv{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 14px;margin-bottom:4px;border:0;border-radius:10px;background:none;color:#EADFD2;font-weight:600;text-align:left;transition:background .2s}
+.nv svg{flex:none}.nv:hover{background:#ffffff14}
 .nv.on{background:var(--m);color:var(--b)}
-.who{margin-top:auto;font-size:13px;color:#EADFD2}.lo{border:0;background:none;color:#E9D9AE;padding:6px 0;text-decoration:underline}
-.pane{flex:1;min-width:0;padding:32px}.mem{max-width:520px;margin:0 auto}
+.who{margin-top:auto;padding:0 4px;font-size:13px;color:#EADFD2}.lo{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:#E9D9AE;padding:8px 0;font-weight:600}.lo:hover{text-decoration:underline}
+.main{margin-left:240px;min-width:0;transition:margin-left .3s ease}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;background:#fff;border-bottom:1px solid #E3DCD2;padding:8px 16px}
+.burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--b)}.burger:hover{background:#F5F1EA}
+.scrim{position:fixed;inset:0;background:#39271D99;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:20}
+.shell.collapsed .side{transform:translateX(-100%);visibility:hidden;box-shadow:none}
+.shell.collapsed .main{margin-left:0}
+.top.sc{box-shadow:0 2px 12px #39271D22}
+@media(prefers-reduced-motion:reduce){.side,.main,.scrim,.nv{transition:none}}
+.pane{padding:32px}.mem{max-width:520px;margin:0 auto}
 .hero{background:var(--b);color:#fff;border-radius:16px;padding:20px;margin-bottom:12px}.hero h1{margin:4px 0 16px;font-size:22px}
 .wal{background:var(--m);color:var(--b);border-radius:16px;padding:20px}.wal b{display:block;font-size:36px;font-weight:800}
 .note{background:#FBD9C0;color:#6B2E00;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;margin-top:8px}
@@ -48,16 +57,28 @@ table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;border-bottom:1
 .seg{display:flex;gap:10px}.seg button{flex:1;min-height:48px;border:2px solid #CFC6BB;border-radius:10px;background:#fff;color:var(--b);font-weight:700}.seg button.sel{background:var(--b);border-color:var(--b);color:#fff}
 .two{display:flex;gap:16px;align-items:flex-start}.two>.card:first-child{flex:1;min-width:0}.two>.card:last-child{width:320px}
 @media(max-width:799px){
- .top{display:flex;justify-content:space-between;align-items:center;background:var(--b);color:#fff;padding:12px 16px}.top b{color:var(--m)}.top .btn{min-height:40px}
- .shell{display:block}.pane{padding:16px 16px 96px}
- .side{position:fixed;left:0;right:0;bottom:0;width:auto;height:72px;flex-direction:row;padding:0;background:#fff;border-top:1px solid #E3DCD2;z-index:5}
- .brand,.who{display:none}
- .nv{flex:1;flex-direction:column;justify-content:center;margin:0;border-radius:0;color:var(--b);font-size:12px;padding:0 2px;position:relative}
- .nv.on{background:none;font-weight:800}.nv.on::before{content:"";position:absolute;top:8px;width:28px;height:4px;border-radius:2px;background:var(--m)}
+ .main{margin-left:0}
+ .side{transform:translateX(-100%);visibility:hidden;width:min(280px,85vw)}
+ .shell.open .side{transform:none;visibility:visible}
+ .shell.open .scrim{opacity:1;visibility:visible}
+ .pane{padding:16px}
  .two{flex-direction:column}.two>.card:last-child{width:100%}.two>.card:first-child{width:100%}
 }
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--b);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:90vw}
+#toast{inset:auto auto 24px 50%;margin:0;border:0;width:max-content;height:auto;overflow:visible;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}#toast.bad{background:#9B1C1C}
+dialog{position:fixed;border:0;border-radius:20px;padding:24px;width:min(460px,92vw);max-height:92vh;color:var(--b);box-shadow:0 20px 60px #0004}dialog::backdrop{background:#39271D99}
+dialog[open]{animation:pop .22s ease}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+dialog h2{margin:0 0 4px;padding-right:36px}dialog .card{background:var(--g)}
+.x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:10px;background:none;font-size:28px;line-height:1;color:var(--mu)}.x:hover{background:#F5F1EA}
+textarea.in{padding:12px 14px;min-height:110px;resize:vertical;line-height:1.4}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog h3{margin:0 0 4px;font-size:15px}dialog hr{border:0;border-top:1px solid #EEE7DC;margin:18px 0}
+.pill{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#EEE7DC;color:var(--mu)}.pill.on{background:#DDEFD9;color:#1F5C2E}
+.btn.danger{background:#9B1C1C;color:#fff}tr:hover>td{background:#FBF8F1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style></head>
-<body><div id="app"></div>
+<body><div id="app"></div><dialog id="dlg"></dialog><div id="toast" role="status" popover="manual"></div>
 <script>
 // Project values (Supabase > Project Settings > API). The anon/publishable key is safe in the browser; RLS protects the data.
 const SUPABASE_URL="https://vauidagbvwlyvipgcexe.supabase.co",SUPABASE_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZhdWlkYWdidndseXZpcGdjZXhlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzNjM3NDYsImV4cCI6MjExMTkzOTc0Nn0.97-2SeRjABtv_2t-zQ9km8O6pduHKiaXxoRooZ_lErs";
@@ -83,7 +104,7 @@ const EYE='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="c
 const EYE_OFF='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 const pw=(id,ac="new-password")=>`<div class="pw"><input class="in" id="${id}" type="password" autocomplete="${ac}"><button type="button" class="eye" aria-label="Show password" aria-pressed="false" onclick="togglePw('${id}',this)">${EYE}</button></div>`;
 function togglePw(id,b){const i=$("#"+id),show=i.type=="password";i.type=show?"text":"password";b.innerHTML=show?EYE_OFF:EYE;b.setAttribute("aria-pressed",show);b.setAttribute("aria-label",show?"Hide password":"Show password")}
-const logout=()=>sb.auth.signOut().then(loginView);
+const logout=()=>{if(confirm("Are you sure you want to Logout?"))sb.auth.signOut().then(loginView)};
 
 sb.auth.getSession().then(({data:{session}})=>session?boot():loginView());
 
@@ -101,37 +122,81 @@ function loginView(){
   error?$("#err").textContent="Login failed: "+error.message:boot();};
  $("#go").onclick=go;$("#p").onkeydown=e=>{if(e.key=="Enter")go()};
 }
+function pwView(){
+ app.innerHTML=`<div class="lg-h"><div class="logo">SMH</div><h1>Set your password</h1><p>Choose a password only you know.</p></div>
+ <div class="lg-c"><h2 style="margin:0;font-size:20px">New password</h2>
+ <p class="mu" style="margin:8px 0 0;font-size:13px">Your administrator gave you a temporary password. Set your own to continue. You only do this once.</p>
+ <label class="lb" for="np">New password (8+ characters)</label>${pw("np","new-password")}
+ <label class="lb" for="cp">Confirm new password</label>${pw("cp","new-password")}
+ <p id="err" role="alert" style="color:#9B1C1C;font-size:14px;min-height:20px;margin:12px 0 0"></p>
+ <button class="btn" id="go">Save and continue</button>
+ <p style="text-align:center;margin:16px 0 0;font-size:13px"><a href="#" onclick="logout();return false">Sign out</a></p></div>`;
+ const go=async()=>{const a=$("#np").value,b=$("#cp").value,e=$("#err");
+  if(a.length<8)return e.textContent="Use at least 8 characters.";
+  if(a!==b)return e.textContent="The two passwords do not match.";
+  const{error}=await sb.auth.updateUser({password:a,data:{must_change_password:false}});
+  error?e.textContent=error.message:boot();};
+ $("#go").onclick=go;$("#cp").onkeydown=ev=>{if(ev.key=="Enter")go()};
+}
 async function boot(){
  const{data:{user}}=await sb.auth.getUser();
  const{data}=await sb.from("profiles").select("*").eq("id",user.id).single();
  if(!data||!data.active){await sb.auth.signOut();loginView();$("#err").textContent=data?"This account is deactivated.":"Login worked but no profile exists for this user. Run the admin insert from schema.sql.";return;}
  if(data.role=="member"){location.replace("index.html");return;}
+ if(user.user_metadata?.must_change_password)return pwView();
  me=data;staffView("dash");
 }
+const IC={
+dash:'<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+finance:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+content:'<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+wallets:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+members:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+users:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+logs:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',
+profile:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
+IC.wallet=IC.wallets;
+IC.messages='<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>';
+IC.bell='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>';
+const ic=(k,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||""}</svg>`;
+let navCollapsed=false;
+addEventListener("scroll",()=>{const t=$(".top");t&&t.classList.toggle("sc",scrollY>4)},{passive:true});
+const isMob=()=>matchMedia("(max-width:799px)").matches;
+function toggleNav(){const s=$("#shell"),b=$("#burger");if(!s)return;
+ if(isMob())s.classList.toggle("open");else{navCollapsed=!navCollapsed;s.classList.toggle("collapsed",navCollapsed)}
+ b&&b.setAttribute("aria-expanded",isMob()?s.classList.contains("open"):!navCollapsed)}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&isMob()){const s=$("#shell");if(s){s.classList.remove("open");$("#burger")?.setAttribute("aria-expanded","false")}}});
+function popup(h){const d=$("#dlg");d.innerHTML=`<button type="button" class="x" aria-label="Close" onclick="$('#dlg').close()">&times;</button>`+h;if(!d.open)d.showModal()}
+$("#dlg").addEventListener("pointerdown",e=>{const d=e.currentTarget,r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()});
 function shell(items,key,fn){
- app.innerHTML=`<div class="top"><span><b>SMH</b> · ${esc(me.full_name)}</span><button class="btn s" onclick="logout()">Logout</button></div>
- <div class="shell"><nav class="side" aria-label="Main"><div class="brand"><span class="logo">SMH</span><b>Marketing Hub</b></div>
- ${items.map(([k,v])=>`<button class="nv ${k==key?"on":""}" onclick="${fn}('${k}')">${v}</button>`).join("")}
- <div class="who">${esc(me.full_name)}<br><button class="lo" onclick="logout()">Logout</button></div></nav><section class="pane" id="v">Loading…</section></div>`;
+ app.innerHTML=`<div class="shell${navCollapsed&&!isMob()?" collapsed":""}" id="shell">
+ <nav class="side" id="side" aria-label="Main"><div class="brand"><span class="logo">SMH</span><b>Marketing Hub</b></div>
+ ${items.map(([k,v])=>`<button class="nv ${k==key?"on":""}" ${k==key?'aria-current="page" ':""}onclick="${fn}('${k}')">${ic(k)}<span>${v}</span></button>`).join("")}
+ <div class="who">${esc(me.full_name)}<br><button class="lo" onclick="logout()">${ic("out",18)}Logout</button></div></nav>
+ <div class="scrim" onclick="toggleNav()"></div>
+ <div class="main"><header class="top"><button class="burger" id="burger" aria-label="Toggle navigation menu" aria-controls="side" aria-expanded="${!isMob()&&!navCollapsed}" onclick="toggleNav()">${ic("menu",24)}</button><b>Springboard Marketing Hub</b><span class="mu" style="margin-left:auto;font-size:13px">${esc(me.full_name)}</span></header>
+ <section class="pane" id="v">Loading…</section></div></div>`;
 }
 
+function toast(m,bad){const t=$("#toast");t.textContent=m;try{t.hidePopover()}catch{}try{t.showPopover()}catch{}t.className="show"+(bad?" bad":"");clearTimeout(toast.t);toast.t=setTimeout(()=>{t.className="";try{t.hidePopover()}catch{}},4000)}
 /* ---------- Staff ---------- */
-const TABS={dash:vDash,finance:vFinance,content:vContent,wallets:vWallets,members:vMembers};
+const TABS={dash:vDash,finance:vFinance,content:vContent,wallets:vWallets,messages:vMsgs,members:()=>vMembers("members"),users:()=>vMembers("users"),logs:vLogs};
 async function staffView(t){
  cur=t;
- const tabs=[["dash","Dashboard"],["finance","Finance"],["content","Content"],["wallets","Wallets"]];
- if(me.role=="admin")tabs.push(["members","Members"]);
+ const tabs=[["dash","Dashboard"],["finance","Finance"],["content","Content"],["wallets","Wallets"],["messages","Messages"]];
+ if(me.role=="admin")tabs.push(["members","Members"],["users","Users"],["logs","Activity log"]);
  shell(tabs,t,"staffView");await TABS[t]();
 }
 const cards=a=>`<div class="stats">${a.map(([k,v])=>`<div class="card"><small>${k}</small><b>${v}</b></div>`).join("")}</div>`;
 async function vDash(){
- const[e,{data:m},{count:mc},{count:vc}]=await Promise.all([E(),
-  sb.from("profiles").select("id,full_name,phone").eq("role","member").eq("active",true).order("full_name"),
+ const[e,{count:mc},{count:vc}]=await Promise.all([E(),
   sb.from("profiles").select("*",{count:"exact",head:true}).eq("role","member"),
   sb.from("content").select("*",{count:"exact",head:true})]);
  rows=e;const out=x=>x.amount-x.paid,st=k=>sum(e.filter(x=>x.status==k),out);
- $("#v").innerHTML=`<h1 style="margin:0 0 20px;font-size:26px">Marketing Dashboard</h1>`+cards([["Content members",mc],["Recorded videos",vc],["Total paid",kes(sum(e,x=>x.paid))],["Total unpaid",kes(sum(e,out))],["Pending in Finance",kes(st("pending_finance"))],["Awaiting confirmation",kes(st("awaiting_confirmation")+st("partially_paid"))]])
-  +`<div class="two"><div class="card">${finBody()}</div><div class="card">${ctnBody(m||[])}</div></div>`;draw();tot();
+ $("#v").innerHTML=`<div class="bar" style="align-items:center;margin-bottom:20px"><h1 style="margin:0;font-size:26px">Marketing Dashboard</h1><span style="flex:1"></span><button class="btn s" onclick="openContent()">+ Add content record</button></div>`+cards([["Content members",mc],["Recorded videos",vc],["Total paid",kes(sum(e,x=>x.paid))],["Total unpaid",kes(sum(e,out))],["Pending in Finance",kes(st("pending_finance"))],["Awaiting confirmation",kes(st("awaiting_confirmation")+st("partially_paid"))]])
+  +`<div class="card">${finBody()}</div>`;draw();
 }
 const finBody=()=>{const names=[...new Set(rows.map(x=>x.profiles?.full_name).filter(Boolean))];
  return `<h2>Finance tracker</h2><div class="bar">
@@ -144,11 +209,33 @@ function draw(){
  const f=$("#f").value,m=$("#fm").value;
  $("#t").innerHTML="<tr><th><th>Content<th>Member<th>Amount<th>Paid<th>Status</tr>"+rows.filter(x=>(!f||x.status==f)&&(!m||x.profiles?.full_name==m)).map(x=>`<tr><td><input type="checkbox" aria-label="Select row" style="width:20px;height:20px" value="${x.id}"><td>${esc(x.content?.title)}<td>${esc(x.profiles?.full_name)}<td>${x.amount}<td>${x.paid}<td>${badge(x.status)}</tr>`).join("");
 }
-async function act(to){
+const AL={pending_finance:"Submit to Finance",awaiting_confirmation:"Record disbursed"},AF={pending_finance:"pending_submission",awaiting_confirmation:"pending_finance"};
+let PEND=null;
+async function verifyPw(p){
+ if(!p)return"Enter your account password.";
+ const{data:{user}}=await sb.auth.getUser();
+ const{error}=await sb.auth.signInWithPassword({email:user.email,password:p});
+ return error?"Incorrect password. Please try again.":"";
+}
+function act(to){
  const ids=[...document.querySelectorAll("#t input:checked")].map(i=>i.value);
- if(!ids.length)return alert("Select at least one row");
- const{error}=await sb.rpc("set_status",{_ids:ids,_to:to});
- if(error)alert(error.message);staffView(cur);
+ if(!ids.length)return toast("Select at least one row",1);
+ const sel=rows.filter(x=>ids.includes(String(x.id)));
+ if(sel.some(x=>x.status!=AF[to]))return toast(`"${AL[to]}" only applies to rows marked "${ST[AF[to]]}". Deselect the others.`,1);
+ PEND={to,ids};
+ popup(`<h2>${AL[to]}</h2><p class="mu" style="margin:0 0 4px;font-size:14px">${sel.length} record${sel.length>1?"s":""} · ${kes(sum(sel,x=>x.amount-x.paid))}<br>${to=="pending_finance"?"Status will change to Pending in Finance.":"Status will change to Awaiting Confirmation and each member will be asked to confirm receipt."}</p>
+ <label class="lb" for="ap">Enter your account password to continue</label>${pw("ap","current-password")}
+ <p id="aerr" role="alert" style="color:#9B1C1C;font-size:14px;min-height:20px;margin:8px 0 0"></p>
+ <div class="bar" style="margin-top:8px"><button class="btn" id="ago" onclick="doAct()">Confirm with password</button><button class="btn o" onclick="$('#dlg').close()">Cancel</button></div>`);
+ $("#ap").onkeydown=ev=>{if(ev.key=="Enter")doAct()};$("#ap").focus();
+}
+async function doAct(){
+ const b=$("#ago"),e=$("#aerr");e.textContent="";b.disabled=true;
+ const m=await verifyPw($("#ap").value);
+ if(m){e.textContent=m;b.disabled=false;return}
+ const{error}=await sb.rpc("set_status",{_ids:PEND.ids,_to:PEND.to});
+ if(error){e.textContent=error.message;b.disabled=false;return}
+ $("#dlg").close();toast(PEND.to=="pending_finance"?"Submitted to Finance. Members can see the update.":"Marked as disbursed. Members were asked to confirm.");staffView(cur);
 }
 const ctnBody=m=>`<h2>Add content record</h2>
  <label class="lb" for="ct">Content title</label><input class="in" id="ct" placeholder="e.g. Logbook Loan Awareness">
@@ -156,40 +243,113 @@ const ctnBody=m=>`<h2>Add content record</h2>
  <label class="lb" for="cd">Production date</label><input class="in" id="cd" type="date" value="${new Date().toISOString().slice(0,10)}">
  <label class="lb" for="cr">Payment per participant (KES)</label><input class="in" id="cr" type="number" min="0" value="200" oninput="tot()">
  <span class="lb">Participants</span><div class="chips">${m.map(x=>`<label class="chip"><input type="checkbox" class="pp" value="${x.id}" onchange="tot()"><span>${esc(x.full_name)}</span></label>`).join("")||'<p class="mu">No active members yet. Add them under Members.</p>'}</div>
- <div class="tot" id="tt"></div><button class="btn" onclick="saveC()">Save content record</button>`;
-async function vContent(){
+ <div class="tot" id="tt"></div><button class="btn" id="csv" onclick="saveC()">Save content record</button>`;
+async function openContent(){
  const{data:m}=await sb.from("profiles").select("id,full_name,phone").eq("role","member").eq("active",true).order("full_name");
- $("#v").innerHTML=`<div class="card" style="max-width:520px">${ctnBody(m||[])}</div>`;tot();
+ popup(ctnBody(m||[]));tot();
+}
+async function vContent(){
+ const e=await E(),g=new Map();
+ e.forEach(x=>{const k=x.content_id??((x.content?.title||"")+"|"+(x.content?.produced_on||""));
+  const o=g.get(k)||{t:x.content?.title,d:x.content?.produced_on||"",n:[],a:0};o.n.push(x.profiles?.full_name);o.a+=+x.amount||0;g.set(k,o)});
+ const l=[...g.values()].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ $("#v").innerHTML=`<div class="card"><div class="bar" style="align-items:center"><h2 style="margin:0">Content records <span class="mu" style="font-weight:500">(${l.length})</span></h2><span style="flex:1"></span><button class="btn s" onclick="openContent()">+ Add content record</button></div>
+ <div class="wrap"><table><tr><th>Content<th>Date<th>Participants<th>Total (KES)</tr>${l.map(o=>`<tr><td><b>${esc(o.t)}</b><td>${esc(o.d)}<td style="white-space:normal">${o.n.filter(Boolean).map(esc).join(", ")}<td>${o.a.toLocaleString()}</tr>`).join("")||'<tr><td class="mu" style="padding:24px">No content recorded yet.</tr>'}</table></div></div>`;
 }
 function tot(){const n=document.querySelectorAll(".pp:checked").length,r=+$("#cr").value;$("#tt").innerHTML=`<small>${n} selected · ${kes(r)} each</small>Total payable ${kes(n*r)}`}
+async function pushTo(ids,title,body,url){try{const{error}=await sb.functions.invoke("push-notify",{body:{member_ids:ids,title,body:body.slice(0,140),url}});return error?"x":""}catch{return"x"}}
 async function saveC(){
- const ids=[...document.querySelectorAll(".pp:checked")].map(i=>i.value);
- if(!$("#ct").value||!ids.length)return alert("Enter a title and select participants");
- const{error}=await sb.rpc("add_content",{_title:$("#ct").value,_cat:$("#cc").value,_date:$("#cd").value,_rate:+$("#cr").value,_members:ids});
- error?alert(error.message):(alert("Saved. Participants credited."),staffView(cur));
+ const ids=[...document.querySelectorAll(".pp:checked")].map(i=>i.value),t=$("#ct").value.trim(),r=+$("#cr").value;
+ if(!t||!ids.length)return toast("Enter a title and select participants",1);
+ const b=$("#csv");b.disabled=true;
+ const{error}=await sb.rpc("add_content",{_title:t,_cat:$("#cc").value,_date:$("#cd").value,_rate:r,_members:ids});
+ if(error){b.disabled=false;return toast(error.message,1)}
+ const body=`${t} · ${kes(r)} added to your wallet`,{error:ne}=await sb.rpc("notify_members",{_title:"New content record",_body:body,_members:ids,_kind:"content"});
+ if(!ne)pushTo(ids,"New content record",body,"index.html#content");
+ $("#dlg").close();toast(ne?"Saved and credited, but notifications could not be sent: "+ne.message:"Saved. Participants credited and notified.",!!ne);staffView(cur);
 }
 async function vWallets(){
  const{data:w}=await sb.from("wallets").select("*").order("balance",{ascending:false});
  $("#v").innerHTML=`<div class="card wrap"><h2>Member wallets</h2><table><tr><th>Member<th>Phone<th>Earned<th>Paid<th>Wallet balance</tr>${w.map(x=>`<tr><td>${esc(x.full_name)}<td>${esc(x.phone)}<td>${x.earned}<td>${x.paid}<td><b>${x.balance}</b></tr>`).join("")}<tr><th>Total<th><th>${sum(w,x=>+x.earned)}<th>${sum(w,x=>+x.paid)}<th>${sum(w,x=>+x.balance)}</tr></table></div>`;
 }
-async function vMembers(){
- const{data:m}=await sb.from("profiles").select("*").order("created_at",{ascending:false});
- $("#v").innerHTML=`<div class="card" style="max-width:520px"><h2>Create account</h2>
- <label class="lb" for="mr">Account type</label><select class="in" id="mr"><option value="member">Content member (phone login)</option><option value="marketing">Marketing user (email login)</option></select>
- <label class="lb" for="mn">Full name</label><input class="in" id="mn">
- <label class="lb" for="mp">Phone number</label><input class="in" id="mp" placeholder="07XX XXX XXX">
- <label class="lb" for="me">Email (marketing users only)</label><input class="in" id="me" type="email">
- <label class="lb" for="md">Department</label><input class="in" id="md"><label class="lb" for="mb">Branch</label><input class="in" id="mb">
- <label class="lb" for="mw">Temporary password (8+ characters)</label>${pw("mw")}
- <div style="height:16px"></div><button class="btn" onclick="mk()">Create account</button></div>
- <div class="card wrap"><h2>Accounts</h2><table><tr><th>Name<th>Phone<th>Role<th>Status<th></tr>${m.map(x=>`<tr><td>${esc(x.full_name)}<td>${esc(x.phone||"")}<td>${x.role}<td>${x.active?"Active":"Inactive"}<td>${x.id==me.id?"":`<button class="btn o" style="min-height:40px" onclick="tg('${x.id}',${!x.active})">${x.active?"Deactivate":"Activate"}</button>`}</tr>`).join("")}</table></div>`;
+/* ---------- Messages ---------- */
+async function vMsgs(){
+ const{data,error}=await sb.from("notifications").select("*,profiles(full_name)").eq("kind","message").order("created_at",{ascending:false}).limit(500);
+ const g=new Map();(data||[]).forEach(n=>{const o=g.get(n.message_id)||{t:n.title,b:n.body,d:n.created_at,s:n.sender_name,m:[]};o.m.push({name:n.profiles?.full_name,read:!!n.read_at});g.set(n.message_id,o)});
+ const l=[...g.values()];
+ $("#v").innerHTML=`<div class="card"><div class="bar" style="align-items:center"><h2 style="margin:0">Messages <span class="mu" style="font-weight:500">(${l.length})</span></h2><span style="flex:1"></span><button class="btn s" onclick="openMsg()">+ New message</button></div>
+ ${error?`<p class="mu">Messages could not be loaded. Run notifications.sql first. (${esc(error.message)})</p>`:l.map(o=>`<div class="led" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><b>${esc(o.t)}</b><span class="mu" style="font-size:12px;white-space:nowrap">${new Date(o.d).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short"})}</span></div><p style="margin:6px 0;font-size:14px;white-space:pre-wrap">${esc(o.b)}</p><small>To: ${o.m.map(x=>esc(x.name||"Member")).join(", ")} &middot; ${o.m.filter(x=>x.read).length} of ${o.m.length} read${o.s?" &middot; by "+esc(o.s):""}</small></div>`).join("")||'<p class="mu" style="padding:16px 0">No messages sent yet.</p>'}</div>`;
 }
-async function mk(){
- const{data,error}=await sb.functions.invoke("create-user",{body:{role:$("#mr").value,full_name:$("#mn").value,phone:$("#mp").value,email:$("#me").value,department:$("#md").value,branch:$("#mb").value,password:$("#mw").value}});
+async function openMsg(){
+ const{data:m}=await sb.from("profiles").select("id,full_name").eq("role","member").eq("active",true).order("full_name");
+ popup(`<h2>New message</h2><p class="mu" style="margin:0;font-size:13px">Tagged members get this as a notification in their account and on their phone.</p>
+ <label class="lb" for="gt">Title</label><input class="in" id="gt" maxlength="80" placeholder="e.g. Shoot moved to Friday">
+ <label class="lb" for="gb">Message</label><textarea class="in" id="gb" rows="4" maxlength="600" placeholder="Write your message"></textarea>
+ <div class="bar" style="align-items:center;margin:16px 0 6px"><span class="lb" style="margin:0">Tag members</span><span style="flex:1"></span><button type="button" class="btn o s" style="min-height:36px" onclick="tagAll()">Select all</button></div>
+ <div class="chips">${(m||[]).map(x=>`<label class="chip"><input type="checkbox" class="rc" value="${x.id}" onchange="tagCount()"><span>${esc(x.full_name)}</span></label>`).join("")||'<p class="mu">No active members yet.</p>'}</div>
+ <p class="mu" id="tc" style="margin:12px 0 0;font-size:13px"></p>
+ <p id="merr" role="alert" style="color:#9B1C1C;font-size:14px;min-height:20px;margin:8px 0"></p>
+ <button class="btn" id="msend" onclick="sendMsg()">Send message</button>`);tagCount();
+}
+function tagAll(){const c=[...document.querySelectorAll(".rc")],all=c.every(i=>i.checked);c.forEach(i=>i.checked=!all);tagCount()}
+function tagCount(){const n=document.querySelectorAll(".rc:checked").length;$("#tc").textContent=n?`${n} member${n>1?"s":""} tagged`:"No one tagged yet"}
+async function sendMsg(){
+ const t=$("#gt").value.trim(),b=$("#gb").value.trim(),ids=[...document.querySelectorAll(".rc:checked")].map(i=>i.value),e=$("#merr");e.textContent="";
+ if(!t||!b){e.textContent="Write a title and a message.";return}
+ if(!ids.length){e.textContent="Tag at least one member.";return}
+ const btn=$("#msend");btn.disabled=true;
+ const{data:n,error}=await sb.rpc("notify_members",{_title:t,_body:b,_members:ids,_kind:"message"});
+ if(error){e.textContent=error.message;btn.disabled=false;return}
+ const pe=await pushTo(ids,t,b,"index.html#notifications"),c=n??ids.length;
+ $("#dlg").close();toast(`Sent to ${c} member${c==1?"":"s"}.`+(pe?" Phone push is not set up yet, so they will see it in the portal.":""));vMsgs();
+}
+
+let MEM=[],q="",KIND="members";
+async function vMembers(kind="members"){
+ if(KIND!=kind){q="";KIND=kind}
+ const u=kind=="users",qy=sb.from("profiles").select("*").order("created_at",{ascending:false});
+ const{data}=await(u?qy.in("role",["admin","marketing"]):qy.eq("role","member"));MEM=data||[];
+ $("#v").innerHTML=`<div class="card"><div class="bar" style="align-items:center"><h2 style="margin:0">${u?"Staff users":"Members"} <span class="mu" style="font-weight:500">(${MEM.length})</span></h2><span style="flex:1"></span>
+ <input class="in" type="search" placeholder="Search name or ${u?"email":"phone"}" aria-label="Search" value="${esc(q)}" oninput="q=this.value;memRows()"><button class="btn s" onclick="openAdd()">+ ${u?"Add user":"Add member"}</button></div><div class="wrap"><table id="mt"></table></div></div>`;memRows();
+}
+function openAdd(){const u=KIND=="users";
+ popup(`<h2>${u?"Add marketing user":"Add member"}</h2>
+ <label class="lb" for="mn">Full name</label><input class="in" id="mn">
+ ${u?'<label class="lb" for="me">Work email</label><input class="in" id="me" type="email" placeholder="name@springboardcapital.co.ke">':'<label class="lb" for="mp">Phone number</label><input class="in" id="mp" placeholder="07XX XXX XXX">'}
+ <label class="lb" for="md">Department</label><input class="in" id="md"><label class="lb" for="mb">Branch</label><input class="in" id="mb">
+ <label class="lb" for="mw">Temporary password (8+ characters)</label>${pw("mw","new-password")}
+ <p class="mu" style="font-size:13px;margin:8px 0 16px">They will be asked to set their own password the first time they sign in.</p><button class="btn" onclick="mk()">${u?"Add user":"Add member"}</button>`);
+}
+function memRows(){const u=KIND=="users",k=q.trim().toLowerCase(),r=MEM.filter(x=>!k||(x.full_name+" "+((u?x.email:x.phone)||"")).toLowerCase().includes(k));
+ $("#mt").innerHTML=r.length?`<tr><th>Name<th>${u?"Email":"Phone"}<th>Role<th>Status<th></tr>`+r.map(x=>`<tr><td><b>${esc(x.full_name)}</b><td>${esc(u?x.email:x.phone)}<td>${x.role}<td><span class="pill ${x.active?"on":""}">${x.active?"Active":"Inactive"}</span><td><button class="btn o s" onclick="editM('${x.id}')">Edit</button></tr>`).join(""):'<tr><td class="mu" style="padding:24px">No accounts found.</tr>'}
+function editM(id){const x=MEM.find(m=>m.id==id),f=(i,l,v)=>`<label class="lb" for="${i}">${l}</label><input class="in" id="${i}" value="${esc(v||"")}">`;
+ $("#dlg").innerHTML=`<h2>${esc(x.full_name)}</h2><p class="mu" style="margin:0 0 4px;font-size:13px">${x.role}</p>
+ ${f("en","Full name",x.full_name)}${f("ep","Phone number",x.phone)}${f("ed","Department",x.department)}${f("eb","Branch",x.branch)}
+ <div class="bar" style="margin-top:18px"><button class="btn" onclick="saveM('${id}')">Save changes</button><button class="btn o" onclick="$('#dlg').close()">Cancel</button></div><hr>
+ <h3>Reset password</h3><p class="mu" style="margin:0 0 8px;font-size:13px">They must choose a new password at their next sign-in.</p>
+ <div class="bar">${pw("rp","new-password")}<button class="btn o s" onclick="resetM('${id}')">Reset</button></div>
+ ${id==me.id?"":`<hr><div class="bar"><button class="btn o s" onclick="actM('${id}',${!x.active})">${x.active?"Deactivate":"Activate"}</button><span style="flex:1"></span><button class="btn s danger" onclick="delM('${id}')">Delete account</button></div>`}`;
+ $("#dlg").showModal()}
+async function call(action,body){
+ const{data,error}=await sb.functions.invoke("create-user",{body:{action,...body}});
  let msg=data?.error;
  if(error&&!msg){try{const j=await error.context.json();msg=j.error||j.message}catch{msg=error.message}}
- alert(msg?"Failed: "+msg:"Account created");vMembers();
-}
-async function tg(id,a){await sb.from("profiles").update({active:a}).eq("id",id);vMembers();}
+ return msg||"";}
+async function done(action,body,ok){const m=await call(action,body);if(m)return toast(m,1);toast(ok);$("#dlg").close();vMembers(KIND);}
+const mk=()=>done("create",{role:KIND=="users"?"marketing":"member",full_name:$("#mn").value,phone:$("#mp")?.value,email:$("#me")?.value,department:$("#md").value,branch:$("#mb").value,password:$("#mw").value},"Account created.");
+const saveM=id=>done("update",{id,full_name:$("#en").value,phone:$("#ep").value,department:$("#ed").value,branch:$("#eb").value},"Changes saved.");
+const resetM=id=>done("reset_password",{id,password:$("#rp").value},"Password reset. They will set a new one at next sign-in.");
+function delM(id){if(confirm("Delete this account permanently? This cannot be undone."))done("delete",{id},"Account deleted.")}
+const actM=(id,a)=>done("set_active",{id,active:a},a?"Account activated.":"Account deactivated.");
 
+
+const LBL={content_added:"Content added",payment_pending_finance:"Sent to Finance",payment_awaiting_confirmation:"Marked disbursed",payment_partially_paid:"Payment partly confirmed",payment_paid:"Payment confirmed",account_created:"Account created",account_updated:"Account edited",password_reset:"Password reset",account_deleted:"Account deleted",account_activated:"Account activated",account_deactivated:"Account deactivated"};
+let LOG=[],lq="";
+async function vLogs(){
+ const{data,error}=await sb.from("activity_logs").select("*").order("created_at",{ascending:false}).limit(300);LOG=data||[];
+ $("#v").innerHTML=`<div class="card"><div class="bar"><h2 style="margin:0">Activity log</h2><span style="flex:1"></span><input class="in" type="search" placeholder="Search" aria-label="Search log" oninput="lq=this.value;logRows()"></div>
+ ${error?`<p class="mu">The log could not be loaded. Run update_1.sql first. (${esc(error.message)})</p>`:'<div class="wrap"><table id="lt"></table></div>'}</div>`;if(!error)logRows();
+}
+function logRows(){const k=lq.trim().toLowerCase(),r=LOG.filter(x=>!k||((x.actor_name||"")+" "+(LBL[x.action]||x.action)+" "+(x.detail||"")).toLowerCase().includes(k));
+ $("#lt").innerHTML=r.length?"<tr><th>When<th>Who<th>What<th>Details</tr>"+r.map(x=>`<tr><td>${new Date(x.created_at).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short"})}<td>${esc(x.actor_name||"System")}<td><b>${esc(LBL[x.action]||x.action)}</b><td style="white-space:normal">${esc(x.detail)}</tr>`).join(""):'<tr><td class="mu" style="padding:24px">No activity recorded yet.</tr>'}
 </script></body></html>
